@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>С Днём Рождения, мамочка!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            background: linear-gradient(135deg, #fef9f0 0%, #fff5e6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .screen {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 5px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 40px 24px 50px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #b55b5b;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .heart {
+            font-size: 48px;
+            margin: 20px 0;
+            color: #e08e8e;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .gallery-solo {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 30px 0 20px;
+        }
+
+        .photo-frame {
+            width: calc(50% - 12px);
+            min-width: 130px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            background: #f0e6d8;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        .solo-text {
+            margin: 30px 0 25px;
+            font-size: 20px;
+            color: #5e3a3a;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .solo-text p {
+            margin: 12px 0;
+        }
+
+        .solo-text .main-line {
+            font-size: 24px;
+            font-weight: 500;
+            color: #b1624b;
+        }
+
+        .btn {
+            background: #e8c3b0;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-family: inherit;
+            color: #5a3a2a;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: #ddb097;
+            transform: scale(1.02);
+            color: white;
+        }
+
+        .slider-container {
+            position: relative;
+            margin: 20px 0;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            background: #f5ede4;
+            cursor: pointer;
+        }
+
+        .slider-img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 1 / 0.9;
+            object-fit: cover;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .pause-badge {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-family: monospace;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .slider-container:hover .pause-badge {
+            opacity: 1;
+        }
+
+        .final-screen {
+            text-align: center;
+        }
+
+        .final-screen p {
+            font-size: 22px;
+            color: #8b5a5a;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        .final-screen .big-birthday {
+            font-size: 32px;
+            font-weight: 600;
+            color: #c06d6d;
+            margin-top: 30px;
+        }
+
+        .final-heart {
+            font-size: 64px;
+            margin: 30px 0;
+            color: #e08e8e;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .screen {
+                padding: 30px 16px 40px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .solo-text .main-line {
+                font-size: 20px;
+            }
+            .btn {
+                font-size: 16px;
+                padding: 12px 24px;
+            }
+            .final-screen p {
+                font-size: 18px;
+            }
+            .final-screen .big-birthday {
+                font-size: 26px;
+            }
+            .pause-badge {
+                font-size: 10px;
+                padding: 4px 10px;
+                bottom: 10px;
+                right: 10px;
+                white-space: nowrap;
+            }
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #c9ab9a;
+        }
+        
+        .slider-hint {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #b97f6a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
+    <div id="page1" class="screen">
+        <h1>Любимой мамочке</h1>
+        <div class="heart">❤️</div>
+        <div style="margin: 25px 0 10px;">
+            <div style="font-size: 80px;">🌸</div>
+        </div>
+        <button id="enterBtn" class="btn">Загляни внутрь</button>
+        <footer>нажми, чтобы начать</footer>
+    </div>
+
+    <!-- СТРАНИЦА 2: ФОТО ТОЛЬКО МАМЫ -->
+    <div id="page2" class="screen hidden">
+        <div class="gallery-solo" id="soloPhotosContainer"></div>
+        <div class="solo-text">
+            <p class="main-line">✨ Сначала это была только твоя жизнь и твоя история ✨</p>
+            <p>🌸 Но потом нас стало больше, а история намного длиннее 🌸</p>
+        </div>
+        <button id="toTogetherBtn" class="btn">📖 Показать нашу общую главу 📖</button>
+    </div>
+
+    <!-- СТРАНИЦА 3: СЛАЙДЕР С ОБЩИМИ ФОТО -->
+    <div id="page3" class="screen hidden">
+        <div class="slider-container" id="sliderContainer">
+            <img id="sliderImage" class="slider-img" src="" alt="Наши фото">
+            <div class="pause-badge" id="pauseBadge">⏸ Нажми на фото, чтобы остановить</div>
+        </div>
+        <div class="slider-hint">✨ наши с тобой мгновения ✨</div>
+    </div>
+
+    <!-- СТРАНИЦА 4: ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ -->
+    <div id="page4" class="screen hidden">
+        <div class="final-screen">
+            <div class="final-heart">❤️❤️❤️</div>
+            <p>Мамочка, ты всегда была и остаёшься<br>самым важным человеком в нашей жизни, мы тебя очень любим</p>
+            <div class="big-birthday">С Днём Рождения, мамуля!❤️</div>
+            <div style="margin-top: 40px; font-size: 50px;">🎂🎈🌷</div>
+        </div>
+    </div>
+
+    <script>
+        // ==============================================================
+        // ВСТАВЬ СЮДА НАЗВАНИЯ СВОИХ ФАЙЛОВ
+        // ==============================================================
+        
+        // 4 фото, где она одна молодая
+        const soloImages = [
+            "m1.jpg",
+            "m2.jpg",
+            "m3.jpg",
+            "m4.jpg"
+        ];
+        
+        // 7 фото где она с тобой и сестрой
+        const togetherImages = [
+            "t1.jpg",
+            "t2.jpg",
+            "t3.jpg",
+            "t4.jpg",
+            "t5.jpg",
+            "t6.jpg",
+            "t7.jpg"
+        ];
+        
+        // ==============================================================
+        // КОД НИЖЕ НИЧЕГО НЕ МЕНЯЙ
+        // ==============================================================
+        
+        let sliderInterval = null;
+        let currentTogetherIndex = 0;
+        let isPaused = false;
+        
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+        const page4 = document.getElementById('page4');
+        const enterBtn = document.getElementById('enterBtn');
+        const toTogetherBtn = document.getElementById('toTogetherBtn');
+        const sliderImage = document.getElementById('sliderImage');
+        const soloContainer = document.getElementById('soloPhotosContainer');
+        const sliderContainer = document.getElementById('sliderContainer');
+        const pauseBadge = document.getElementById('pauseBadge');
+        
+        function renderSoloPhotos() {
+            soloContainer.innerHTML = '';
+            soloImages.forEach(src => {
+                const frame = document.createElement('div');
+                frame.className = 'photo-frame';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Мама молодая';
+                frame.appendChild(img);
+                soloContainer.appendChild(frame);
+            });
+        }
+        
+        function startTogetherSlider() {
+            if (sliderInterval) clearInterval(sliderInterval);
+            currentTogetherIndex = 0;
+            isPaused = false;
+            pauseBadge.textContent = '⏸ Нажми на фото, чтобы остановить';
+            pauseBadge.style.background = 'rgba(0,0,0,0.6)';
+            
+            if (togetherImages.length > 0) {
+                sliderImage.src = togetherImages[0];
+            }
+            
+            function nextPhoto() {
+                if (isPaused) return;
+                
+                if (currentTogetherIndex + 1 < togetherImages.length) {
+                    currentTogetherIndex++;
+                    sliderImage.src = togetherImages[currentTogetherIndex];
+                } else {
+                    clearInterval(sliderInterval);
+                    sliderInterval = null;
+                    page3.classList.add('hidden');
+                    page4.classList.remove('hidden');
+                }
+            }
+            
+            sliderInterval = setInterval(nextPhoto, 2500);
+        }
+        
+        function stopSlider() {
+            if (sliderInterval) {
+                clearInterval(sliderInterval);
+                sliderInterval = null;
+            }
+        }
+        
+        // Пауза/возобновление при нажатии на фото
+        sliderContainer.addEventListener('click', () => {
+            if (sliderInterval) {
+                isPaused = !isPaused;
+                if (isPaused) {
+                    pauseBadge.textContent = '▶ Нажми снова, чтобы продолжить';
+                    pauseBadge.style.background = 'rgba(0,0,0,0.7)';
+                } else {
+                    pauseBadge.textContent = '⏸ Нажми на фото, чтобы остановить';
+                    pauseBadge.style.background = 'rgba(0,0,0,0.6)';
+                }
+                
+                // Через 2 секунды скрываем подсказку, если не наведены
+                setTimeout(() => {
+                    if (!sliderContainer.matches(':hover')) {
+                        pauseBadge.style.opacity = '0';
+                    }
+                }, 2000);
+            }
+        });
+        
+        // Показываем подсказку при наведении
+        sliderContainer.addEventListener('mouseenter', () => {
+            pauseBadge.style.opacity = '1';
+        });
+        
+        sliderContainer.addEventListener('mouseleave', () => {
+            if (!isPaused) {
+                setTimeout(() => {
+                    if (!sliderContainer.matches(':hover')) {
+                        pauseBadge.style.opacity = '0';
+                    }
+                }, 500);
+            } else {
+                pauseBadge.style.opacity = '1';
+            }
+        });
+        
+        enterBtn.addEventListener('click', () => {
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+            renderSoloPhotos();
+        });
+        
+        toTogetherBtn.addEventListener('click', () => {
+            page2.classList.add('hidden');
+            page3.classList.remove('hidden');
+            startTogetherSlider();
+        });
+        
+        renderSoloPhotos();
+        
+        window.addEventListener('beforeunload', () => {
+            stopSlider();
+        });
+    </script>
+</body>
+</html>
